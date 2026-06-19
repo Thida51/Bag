@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cart | Pink Bag Boutique</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<header class="header">
+
+<div class="logo">
+🛒 ตะกร้าสินค้า
+</div>
+
+</header>
+
+<section class="section">
+
+<h2>รายการสินค้าในตะกร้า</h2>
+
+<div id="cartContainer">
+
+<div class="empty-cart">
+
+<h3>👜</h3>
+
+<p>
+ยังไม่มีสินค้าในตะกร้า
+</p>
+
+<a href="store.html">
+
+<button class="pink-btn">
+เลือกซื้อสินค้า
+</button>
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<div class="summary-box">
+
+<h2>สรุปคำสั่งซื้อ</h2>
+
+<div class="summary-row">
+
+<span>จำนวนสินค้า</span>
+
+<span id="itemCount">
+0
+</span>
+
+</div>
+
+<div class="summary-row">
+
+<span>ราคาสินค้ารวม</span>
+
+<span id="subtotal">
+฿0
+</span>
+
+</div>
+
+<div class="summary-row">
+
+<span>ค่าจัดส่ง</span>
+
+<span>
+ฟรี
+</span>
+
+</div>
+
+<hr>
+
+<div class="summary-total">
+
+<span>ยอดสุทธิ</span>
+
+<span id="totalPrice">
+฿0
+</span>
+
+</div>
+
+<button
+class="checkout-btn"
+onclick="checkout()">
+
+ยืนยันการสั่งซื้อ
+
+</button>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>
+Pink Bag Boutique © 2026
+</p>
+
+</footer>
+
+<nav class="bottom-nav">
+
+<a href="index.html">
+
+<i class="fas fa-home"></i>
+
+<span>Home</span>
+
+</a>
+
+<a href="store.html">
+
+<i class="fas fa-store"></i>
+
+<span>Shop</span>
+
+</a>
+
+<a href="cart.html" class="active">
+
+<i class="fas fa-cart-shopping"></i>
+
+<span>Cart</span>
+
+</a>
+
+<a href="profile.html">
+
+<i class="fas fa-user"></i>
+
+<span>Profile</span>
+
+</a>
+
+</nav>
+
+<script src="script.js"></script>
+
+</body>
+</html>

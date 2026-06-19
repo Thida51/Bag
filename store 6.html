@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Shop | Pink Bag Boutique</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<header class="header">
+
+<div class="logo">
+👜 Pink Bag Boutique
+</div>
+
+<div class="search-box">
+
+<input
+type="text"
+placeholder="ค้นหาสินค้า...">
+
+<i class="fas fa-search"></i>
+
+</div>
+
+</header>
+
+<section class="section">
+
+<h2>สินค้าทั้งหมด</h2>
+
+<p class="sub-text">
+เลือกกระเป๋าแฟชั่นที่คุณชื่นชอบ
+</p>
+
+</section>
+
+<section class="section">
+
+<div class="product-grid">
+
+<div class="product-card">
+
+<img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500">
+
+<h3>Chanel Classic</h3>
+
+<p>฿21,900</p>
+
+<button
+class="pink-btn"
+onclick="addToCart('Chanel Classic',21900)">
+เพิ่มลงตะกร้า
+</button>
+
+</div>
+
+<div class="product-card">
+
+<img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500">
+
+<h3>Gucci Marmont</h3>
+
+<p>฿18,500</p>
+
+<button
+class="pink-btn"
+onclick="addToCart('Gucci Marmont',18500)">
+เพิ่มลงตะกร้า
+</button>
+
+</div>
+
+<div class="product-card">
+
+<img src="https://images.unsplash.com/photo-1594223274512-ad4803739b7c?w=500">
+
+<h3>Prada Re-Edition</h3>
+
+<p>฿25,900</p>
+
+<button
+class="pink-btn"
+onclick="addToCart('Prada Re-Edition',25900)">
+เพิ่มลงตะกร้า
+</button>
+
+</div>
+
+<div class="product-card">
+
+<img src="https://images.unsplash.com/photo-1614179689702-355944cd0918?w=500">
+
+<h3>Dior Saddle</h3>
+
+<p>฿22,900</p>
+
+<button
+class="pink-btn"
+onclick="addToCart('Dior Saddle',22900)">
+เพิ่มลงตะกร้า
+</button>
+
+</div>
+
+<div class="product-card">
+
+<img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500">
+
+<h3>LV Neverfull</h3>
+
+<p>฿20,500</p>
+
+<button
+class="pink-btn"
+onclick="addToCart('LV Neverfull',20500)">
+เพิ่มลงตะกร้า
+</button>
+
+</div>
+
+<div class="product-card">
+
+<img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=500">
+
+<h3>Coach Willow</h3>
+
+<p>฿7,900</p>
+
+<button
+class="pink-btn"
+onclick="addToCart('Coach Willow',7900)">
+เพิ่มลงตะกร้า
+</button>
+
+</div>
+
+<div class="product-card">
+
+<img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500">
+
+<h3>MK Jet Set</h3>
+
+<p>฿6,500</p>
+
+<button
+class="pink-btn"
+onclick="addToCart('MK Jet Set',6500)">
+เพิ่มลงตะกร้า
+</button>
+
+</div>
+
+<div class="product-card">
+
+<img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=500">
+
+<h3>Charles & Keith</h3>
+
+<p>฿2,990</p>
+
+<button
+class="pink-btn"
+onclick="addToCart('Charles & Keith',2990)">
+เพิ่มลงตะกร้า
+</button>
+
+</div>
+
+<div class="product-card">
+
+<img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500">
+
+<h3>Pink Luxury Bag</h3>
+
+<p>฿4,990</p>
+
+<button
+class="pink-btn"
+onclick="addToCart('Pink Luxury Bag',4990)">
+เพิ่มลงตะกร้า
+</button>
+
+</div>
+
+<div class="product-card">
+
+<img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=500">
+
+<h3>Fashion Premium</h3>
+
+<p>฿5,490</p>
+
+<button
+class="pink-btn"
+onclick="addToCart('Fashion Premium',5490)">
+เพิ่มลงตะกร้า
+</button>
+
+</div>
+
+<div class="product-card">
+
+<img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=500">
+
+<h3>Luxury Lady Bag</h3>
+
+<p>฿8,900</p>
+
+<button
+class="pink-btn"
+onclick="addToCart('Luxury Lady Bag',8900)">
+เพิ่มลงตะกร้า
+</button>
+
+</div>
+
+<div class="product-card">
+
+<img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=500">
+
+<h3>Elegant Pink</h3>
+
+<p>฿3,990</p>
+
+<button
+class="pink-btn"
+onclick="addToCart('Elegant Pink',3990)">
+เพิ่มลงตะกร้า
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>
+Pink Bag Boutique © 2026
+</p>
+
+</footer>
+
+<nav class="bottom-nav">
+
+<a href="index.html">
+<i class="fas fa-home"></i>
+<span>Home</span>
+</a>
+
+<a href="store.html" class="active">
+<i class="fas fa-store"></i>
+<span>Shop</span>
+</a>
+
+<a href="cart.html">
+<i class="fas fa-cart-shopping"></i>
+<span>Cart</span>
+</a>
+
+<a href="profile.html">
+<i class="fas fa-user"></i>
+<span>Profile</span>
+</a>
+
+</nav>
+
+<script src="script.js"></script>
+
+</body>
+</html>
