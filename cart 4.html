@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ตะกร้าสินค้า | Pink Bag Boutique</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+.coupon-select{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #ddd;
+    margin-top:10px;
+}
+
+.total-price{
+    color:#ff1493;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.empty-cart{
+    background:#fff;
+    padding:30px;
+    text-align:center;
+    border-radius:15px;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="header">
+
+<div class="logo">
+🛒 ตะกร้าสินค้า
+</div>
+
+</header>
+
+<section class="section">
+
+<h2>รายการสินค้า</h2>
+
+<div id="cartContainer">
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2>เลือกคูปอง</h2>
+
+<select
+id="couponSelect"
+class="coupon-select">
+
+<option value="">
+ไม่ใช้คูปอง
+</option>
+
+</select>
+
+</section>
+
+<section class="section">
+
+<h2>สรุปคำสั่งซื้อ</h2>
+
+<div class="summary-box">
+
+<p>
+👜 จำนวนสินค้า :
+<span id="itemCount">0</span>
+</p>
+
+<p>
+💰 ราคาสินค้า :
+<span id="subtotal">฿0</span>
+</p>
+
+<p>
+🎟️ ส่วนลด :
+<span id="discount">฿0</span>
+</p>
+
+<p>
+🚚 ค่าจัดส่ง :
+ฟรี
+</p>
+
+<hr style="margin:15px 0;">
+
+<div class="total-price">
+
+ยอดสุทธิ :
+<span id="totalPrice">
+฿0
+</span>
+
+</div>
+
+<button
+class="checkout-btn"
+onclick="checkout()">
+
+ชำระเงิน
+
+</button>
+
+</div>
+
+</section>
+
+<nav class="bottom-nav">
+
+<a href="index.html">
+<i class="fas fa-home"></i>
+<span>Home</span>
+</a>
+
+<a href="store.html">
+<i class="fas fa-store"></i>
+<span>Shop</span>
+</a>
+
+<a href="coupon.html">
+<i class="fas fa-ticket"></i>
+<span>Coupon</span>
+</a>
+
+<a href="cart.html">
+<i class="fas fa-cart-shopping"></i>
+<span>Cart</span>
+</a>
+
+<a href="profile.html">
+<i class="fas fa-user"></i>
+<span>Profile</span>
+</a>
+
+</nav>
+
+<script>
+
+let cart =
+JSON.parse(
+localStorage.getItem("cart")
+) || [];
+
+function loadCart(){
+
+const container =
+document.getElementById(
+"cartContainer"
+);
+
+if(cart.length===0){
+
+container.innerHTML=`
+
+<div class="empty-cart">
+
+<h3>👜</h3>
+
+<p>
+ยังไม่มีสินค้าในตะกร้า
+</p>
+
+</div>
+
+`;
+
+updateSummary();
+
+return;
+}
+
+let html='';
+
+cart.forEach((item,index)=>{
+
+html += `
+
+<div class="cart-item">
+
+<img
+src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500">
+
+<div class="cart-info">
+
+<h3>${item.name}</h3>
+
+<p>
+฿${item.price.toLocaleString()}
+</p>
+
+<div class="quantity">
+
+<button
+onclick="decreaseQty(${index})">
+
+-
+
+</button>
+
+<input
+type="text"
+value="${item.quantity}"
+readonly>
+
+<button
+onclick="increaseQty(${index})">
+
++
+
+</button>
+
+</div>
+
+</div>
+
+<button
+class="delete-btn"
+onclick="removeItem(${index})">
+
+🗑️
+
+</button>
+
+</div>
+
+`;
+});
+
+container.innerHTML = html;
+
+updateSummary();
+
+}
+
+function increaseQty(index){
+
+cart[index].quantity++;
+
+saveCart();
+
+}
+
+function decreaseQty(index){
+
+if(cart[index].quantity > 1){
+
+cart[index].quantity--;
+
+}
+
+saveCart();
+
+}
+
+function removeItem(index){
+
+cart.splice(index,1);
+
+saveCart();
+
+}
+
+function saveCart(){
+
+localStorage.setItem(
+"cart",
+JSON.stringify(cart)
+);
+
+loadCart();
+
+}
+
+function loadCoupons(){
+
+const select =
+document.getElementById(
+"couponSelect"
+);
+
+let coupons =
+JSON.parse(
+localStorage.getItem("coupons")
+) || [];
+
+coupons.forEach(coupon=>{
+
+const option =
+document.createElement("option");
+
+option.value =
+JSON.stringify(coupon);
+
+option.textContent =
+coupon.code;
+
+select.appendChild(option);
+
+});
+
+select.addEventListener(
+"change",
+updateSummary
+);
+
+}
+
+function updateSummary(){
+
+let subtotal=0;
+
+let count=0;
+
+cart.forEach(item=>{
+
+subtotal +=
+item.price *
+item.quantity;
+
+count +=
+item.quantity;
+
+});
+
+let discount=0;
+
+const coupon =
+document.getElementById(
+"couponSelect"
+);
+
+if(coupon && coupon.value){
+
+const selected =
+JSON.parse(coupon.value);
+
+if(selected.type==="fixed"){
+
+discount =
+selected.value;
+
+}
+
+if(selected.type==="percent"){
+
+discount =
+subtotal *
+(selected.value/100);
+
+}
+
+}
+
+const total =
+Math.max(
+subtotal-discount,
+0
+);
+
+document.getElementById(
+"itemCount"
+).textContent=count;
+
+document.getElementById(
+"subtotal"
+).textContent=
+"฿"+subtotal.toLocaleString();
+
+document.getElementById(
+"discount"
+).textContent=
+"฿"+Math.floor(discount).toLocaleString();
+
+document.getElementById(
+"totalPrice"
+).textContent=
+"฿"+Math.floor(total).toLocaleString();
+
+}
+
+function checkout(){
+
+if(cart.length===0){
+
+alert(
+"ยังไม่มีสินค้าในตะกร้า"
+);
+
+return;
+}
+
+alert(
+"สั่งซื้อสำเร็จ 🎉"
+);
+
+localStorage.removeItem(
+"cart"
+);
+
+location.reload();
+
+}
+
+loadCart();
+loadCoupons();
+
+</script>
+
+</body>
+</html>
